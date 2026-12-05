@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
+/*
+  Shaheen Holidays tokens.
+  Brand: navy ink + falcon gold, taken from the logo.
+  Shape rule: buttons and chips are full pill, cards and media are rounded-3xl (24px), inputs are rounded-2xl.
+  z-index scale: header 40, mobile menu 50, whatsapp button 30.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #eef0f7;
+  --ink: #141b3d;
+  --ink-soft: #4a5170;
+  --line: #dfe2ee;
+  --navy: #1b2556;
+  --navy-deep: #111838;
+  --gold: #a8842a;
+  --gold-soft: #c9a54c;
+  --on-gold: #141b3d;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #0b1027;
+    --surface: #121939;
+    --surface-2: #19214a;
+    --ink: #eef0f8;
+    --ink-soft: #a9afc9;
+    --line: #262f5c;
+    --navy: #222d66;
+    --navy-deep: #0e1430;
+    --gold: #c9a54c;
+    --gold-soft: #ddbd6b;
+    --on-gold: #111838;
   }
 }
 
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-on-gold: var(--on-gold);
+  --font-sans: var(--font-outfit);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-marquee {
+    animation: marquee 60s linear infinite;
+  }
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-hero-zoom {
+    animation: hero-zoom 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
 }
