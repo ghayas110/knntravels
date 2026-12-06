@@ -13,17 +13,12 @@ const jsonLd = {
   "@type": "TravelAgency",
   name: site.name,
   slogan: "Every journey, a story",
-  telephone: "+923310404634",
+  telephone: site.phoneHref.replace("tel:", ""),
   email: site.email,
   founder: { "@type": "Person", name: "Khudai Noor Nasar" },
   description:
     "Travel beyond the tourist trail: hidden places, ancient history, local cultures, food and extraordinary human stories.",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Office 14, 2nd Floor, Business Avenue, Shahrah-e-Faisal",
-    addressLocality: "Karachi",
-    addressCountry: "PK",
-  },
+  sameAs: Object.values(site.social),
 };
 
 export default function Home() {

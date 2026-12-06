@@ -4,7 +4,7 @@ import { PackageExplorer } from "./PackageExplorer";
 
 export const metadata: Metadata = {
   title: "Umrah and Holiday Packages",
-  description: "Umrah packages and international holidays from Karachi, Lahore and Islamabad with visa, flights and hotels.",
+  description: "Journeys beyond the tourist trail, plus Umrah packages and international holidays with visa, flights and hotels.",
 };
 
 function GridSkeleton() {

@@ -34,19 +34,17 @@ export const site = {
   tagline: "Every journey, a story",
   // TODO(KNN): add the KNN Travels licence number. Licence badges stay hidden while this is empty.
   licence: "",
-  since: 2002,
-  phoneDisplay: "+92 331 0404634",
-  phoneHref: "tel:+923310404634",
-  whatsapp: "923310404634",
-  email: "info@shaheenholidays.com", // TODO(KNN): replace with the KNN Travels email
-  address: "Office 14, 2nd Floor, Business Avenue, Shahrah-e-Faisal, Karachi, Pakistan",
-  mapUrl: "https://maps.google.com/?q=Business+Avenue+Shahrah-e-Faisal+Karachi",
-  // TODO: replace with the real social profile URLs.
+  // TODO(KNN): demo number for now. Replace with KNN's own mobile/WhatsApp before launch.
+  phoneDisplay: "+92 300 2661456",
+  phoneHref: "tel:+923002661456",
+  whatsapp: "923002661456",
+  email: "info@knntravels.com",
+  // KNN Travels' public channels (handle @knntravels). Instagram and YouTube verified from the live profiles.
   social: {
-    facebook: "#",
-    instagram: "#",
-    tiktok: "#",
-    youtube: "#",
+    facebook: "https://www.facebook.com/knntravels",
+    instagram: "https://www.instagram.com/knntravels/",
+    tiktok: "https://www.tiktok.com/@knntravels",
+    youtube: "https://www.youtube.com/@KNNTravels",
   },
 };
 

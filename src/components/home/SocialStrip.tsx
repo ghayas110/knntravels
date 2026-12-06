@@ -21,6 +21,8 @@ export function SocialStrip() {
             <li key={label}>
               <a
                 href={href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-medium text-ink transition hover:-translate-y-0.5 hover:border-gold hover:text-gold"
               >
                 <Icon size={18} />

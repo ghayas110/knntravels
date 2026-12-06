@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { EnvelopeSimple, MapPin, Phone } from "@phosphor-icons/react/dist/ssr";
+import { EnvelopeSimple, Phone, YoutubeLogo } from "@phosphor-icons/react/dist/ssr";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Reveal } from "@/components/Reveal";
 import { img, site } from "@/lib/data";
@@ -46,14 +46,16 @@ export function QuoteSection() {
                   </span>
                 </a>
               </li>
-              <li className="flex items-center gap-4">
-                <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-surface text-gold">
-                  <MapPin size={22} />
-                </span>
-                <span>
-                  <span className="block text-sm text-ink-soft">Head office</span>
-                  <span className="block max-w-xs font-semibold text-ink">{site.address}</span>
-                </span>
+              <li>
+                <a href={site.social.youtube} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4">
+                  <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-surface text-gold">
+                    <YoutubeLogo size={22} />
+                  </span>
+                  <span>
+                    <span className="block text-sm text-ink-soft">Watch the journeys</span>
+                    <span className="block font-semibold text-ink group-hover:text-gold">youtube.com/@KNNTravels</span>
+                  </span>
+                </a>
               </li>
             </ul>
           </Reveal>

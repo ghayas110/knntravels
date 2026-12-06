@@ -10,7 +10,7 @@ import { waLink } from "@/lib/whatsapp";
 export const metadata: Metadata = {
   title: "Visa Processing for 195 Countries",
   description:
-    "Tourist, business, medical and visit visa processing from Karachi, Lahore and Islamabad, with mobile visa facility, courier and attestation.",
+    "Tourist, business, medical and visit visa processing, with mobile visa facility, courier and attestation.",
 };
 
 const steps = [

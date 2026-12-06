@@ -3,7 +3,6 @@ import {
   EnvelopeSimple,
   FacebookLogo,
   InstagramLogo,
-  MapPin,
   Phone,
   TiktokLogo,
   YoutubeLogo,
@@ -37,6 +36,8 @@ export function Footer() {
               <li key={label}>
                 <a
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={label}
                   className="inline-flex size-10 items-center justify-center rounded-full border border-line text-ink-soft transition hover:border-gold hover:text-gold"
                 >
@@ -74,14 +75,8 @@ export function Footer() {
         </div>
 
         <div>
-          <h2 className="text-sm font-semibold text-ink">Head office</h2>
+          <h2 className="text-sm font-semibold text-ink">Get in touch</h2>
           <ul className="mt-4 grid gap-4 text-[15px] text-ink-soft">
-            <li className="flex gap-3">
-              <MapPin size={20} className="mt-0.5 shrink-0 text-gold" />
-              <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
-                {site.address}
-              </a>
-            </li>
             <li className="flex gap-3">
               <Phone size={20} className="mt-0.5 shrink-0 text-gold" />
               <a href={site.phoneHref} className="hover:text-ink">
@@ -94,13 +89,19 @@ export function Footer() {
                 {site.email}
               </a>
             </li>
+            <li className="flex gap-3">
+              <YoutubeLogo size={20} className="mt-0.5 shrink-0 text-gold" />
+              <a href={site.social.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
+                youtube.com/@KNNTravels
+              </a>
+            </li>
           </ul>
         </div>
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>© 2026 KNN Travels. All rights reserved.</p>
-          <p>Karachi, Lahore, Islamabad</p>
+          <p>Beyond the tourist trail</p>
         </div>
       </div>
     </footer>
