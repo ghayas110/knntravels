@@ -35,7 +35,7 @@ export function Hero() {
                 </span>
                 <span className="text-sm font-medium text-white">with Khudai Noor Nasar</span>
               </span>
-              <span lang="ps" dir="rtl" className="text-lg font-medium text-gold-soft">
+              <span lang="ps" dir="rtl" className="text-xl font-semibold text-gold-soft [text-shadow:0_1px_12px_rgba(5,10,30,0.8)]">
                 ښه راغلاست
               </span>
               <span className="text-sm font-medium tracking-[0.2em] text-white/60 uppercase">A century on the road</span>
