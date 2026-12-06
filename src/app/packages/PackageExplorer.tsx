@@ -5,7 +5,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Compass } from "@phosphor-icons/react";
 import { PackageCard } from "@/components/PackageCard";
-import { destinations, packages } from "@/lib/data";
+import { ScopeToggle } from "@/components/ScopeToggle";
+import { destinations, packages, scopeOf, scopeOfDestination, type Scope } from "@/lib/data";
 
 const types = [
   { key: "", label: "All trips" },
@@ -19,41 +20,60 @@ export function PackageExplorer() {
   const pathname = usePathname();
   const reduce = useReducedMotion();
 
-  const type = params.get("type") ?? "";
   const destination = params.get("destination") ?? "";
+  const rawType = params.get("type") ?? "";
+  // Local (Pakistan) is the default. A chosen destination or an Umrah filter implies its own scope.
+  const scope: Scope = destination
+    ? scopeOfDestination(destination)
+    : params.get("scope") === "international" || rawType === "umrah"
+      ? "international"
+      : "local";
+  const type = scope === "international" ? rawType : "";
 
   const list = packages.filter(
-    (p) => (!type || p.category === type) && (!destination || p.destination === destination),
+    (p) =>
+      scopeOf(p) === scope && (!type || p.category === type) && (!destination || p.destination === destination),
   );
+
+  function setScope(next: Scope) {
+    router.replace(next === "local" ? pathname : `${pathname}?scope=${next}`, { scroll: false });
+  }
 
   function update(key: string, value: string) {
     const next = new URLSearchParams(params.toString());
     if (value) next.set(key, value);
     else next.delete(key);
+    // Keep the International view when a destination filter is cleared.
+    if (scope === "international") next.set("scope", "international");
     const qs = next.toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   }
 
   return (
     <>
-      <div className="mt-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div role="tablist" aria-label="Trip type" className="inline-flex self-start rounded-full bg-surface-2 p-1.5">
-          {types.map((t) => {
-            const active = type === t.key;
-            return (
-              <button
-                key={t.key || "all"}
-                role="tab"
-                aria-selected={active}
-                onClick={() => update("type", t.key)}
-                className={`rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors ${
-                  active ? "bg-navy text-white" : "text-ink-soft hover:text-ink"
-                }`}
-              >
-                {t.label}
-              </button>
-            );
-          })}
+      <div className="mt-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap items-center gap-3">
+          <ScopeToggle id="explorer-scope" value={scope} onChange={setScope} />
+          {scope === "international" && (
+            <div role="tablist" aria-label="Trip type" className="inline-flex self-start rounded-full bg-surface-2 p-1.5">
+              {types.map((t) => {
+                const active = type === t.key;
+                return (
+                  <button
+                    key={t.key || "all"}
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => update("type", t.key)}
+                    className={`rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors ${
+                      active ? "bg-navy text-white" : "text-ink-soft hover:text-ink"
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
         <label className="flex items-center gap-3">
           <span className="text-sm font-medium text-ink">Destination</span>
@@ -62,12 +82,14 @@ export function PackageExplorer() {
             onChange={(e) => update("destination", e.target.value)}
             className="h-11 appearance-none rounded-full border border-line bg-surface px-5 pr-10 text-sm text-ink outline-none focus:border-gold focus:ring-2 focus:ring-gold/30"
           >
-            <option value="">All destinations</option>
-            {destinations.map((d) => (
-              <option key={d.slug} value={d.slug}>
-                {d.name}
-              </option>
-            ))}
+            <option value="">{scope === "local" ? "All of Pakistan" : "All destinations"}</option>
+            {destinations
+              .filter((d) => d.scope === scope)
+              .map((d) => (
+                <option key={d.slug} value={d.slug}>
+                  {d.name}
+                </option>
+              ))}
           </select>
         </label>
       </div>

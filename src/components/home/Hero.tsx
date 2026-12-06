@@ -82,20 +82,32 @@ export function Hero() {
             <label className="grid gap-2">
               <span className="text-sm font-medium text-ink">Where to?</span>
               <select name="destination" defaultValue="" className={selectCls}>
-                <option value="">Any destination</option>
-                {destinations.map((d) => (
-                  <option key={d.slug} value={d.slug}>
-                    {d.name}
-                  </option>
-                ))}
+                <option value="">Anywhere</option>
+                <optgroup label="Pakistan">
+                  {destinations
+                    .filter((d) => d.scope === "local")
+                    .map((d) => (
+                      <option key={d.slug} value={d.slug}>
+                        {d.name}
+                      </option>
+                    ))}
+                </optgroup>
+                <optgroup label="International">
+                  {destinations
+                    .filter((d) => d.scope === "international")
+                    .map((d) => (
+                      <option key={d.slug} value={d.slug}>
+                        {d.name}
+                      </option>
+                    ))}
+                </optgroup>
               </select>
             </label>
             <label className="grid gap-2">
-              <span className="text-sm font-medium text-ink">Trip type</span>
-              <select name="type" defaultValue="" className={selectCls}>
-                <option value="">Umrah and holidays</option>
-                <option value="umrah">Umrah</option>
-                <option value="holiday">Holidays</option>
+              <span className="text-sm font-medium text-ink">Travel</span>
+              <select name="scope" defaultValue="local" className={selectCls}>
+                <option value="local">Local · Pakistan</option>
+                <option value="international">International</option>
               </select>
             </label>
             <button

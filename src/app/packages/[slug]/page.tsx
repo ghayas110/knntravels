@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { ArrowLeft, CalendarBlank, Check, MapPin, X } from "@phosphor-icons/react/dist/ssr";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { PackageCard } from "@/components/PackageCard";
-import { formatPKR, packages } from "@/lib/data";
+import { formatPKR, packages, scopeOf } from "@/lib/data";
 
 export function generateStaticParams() {
   return packages.map((p) => ({ slug: p.slug }));
@@ -48,7 +48,7 @@ async function PackageDetail({ params }: { params: Promise<{ slug: string }> }) 
   const p = packages.find((x) => x.slug === slug);
   if (!p) notFound();
 
-  const related = packages.filter((x) => x.slug !== p.slug && x.category === p.category).slice(0, 3);
+  const related = packages.filter((x) => x.slug !== p.slug && scopeOf(x) === scopeOf(p) && x.category === p.category).slice(0, 3);
 
   return (
     <article>

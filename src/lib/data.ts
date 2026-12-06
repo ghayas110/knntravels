@@ -30,6 +30,13 @@ export const img = {
   // Northern Pakistan, Unsplash License: Hunza Valley (8qCtP97jgoE) and a braided river valley (Zl7SGXzmGzY).
   hunza: u("1514558427911-8e293bebf18c"),
   riverValley: u("1667922210719-566cbfec2b11"),
+  // Local photos, Unsplash License, location checked on each photo page.
+  swatLake: u("1597350340158-6b2c2ff93a3e"), // Swat (tLQilJWfTd4)
+  swatKayak: u("1624911657909-02c92101eebc"), // Swat (vpAbA4jdHYk)
+  peshawarAlley: u("1690015695305-a5e0218125a8"), // Peshawar (YV84gS6ht9A)
+  peshawarStreet: u("1681230744440-9bb4dfe84c73"), // Peshawar (plF_gK0zNyg)
+  hannaLake: u("1622592292759-329197268452"), // Hanna Lake, Quetta (wAKS54BB7nk)
+  quettaFlock: u("1601363128380-11aadd16f366"), // Quetta (pR1e8mfThW0)
 };
 
 // Khudai Noor Nasar's own photos and reel covers, from the KNN Travels Instagram.
@@ -67,23 +74,35 @@ export const stats = [
 
 export type Category = "umrah" | "holiday";
 
+// Local = inside Pakistan, where KNN Travels films and travels. The site shows Local by default.
+export type Scope = "local" | "international";
+export const scopes: { key: Scope; label: string }[] = [
+  { key: "local", label: "Local · Pakistan" },
+  { key: "international", label: "International" },
+];
+
 export type Destination = {
   slug: string;
   name: string;
   region: string;
   image: string;
+  scope: Scope;
 };
 
 export const destinations: Destination[] = [
-  { slug: "saudi-arabia", name: "Saudi Arabia", region: "Makkah and Madinah", image: img.makkah },
-  { slug: "turkey", name: "Turkey", region: "Europe and Asia", image: img.cappadocia },
-  { slug: "uae", name: "Dubai", region: "United Arab Emirates", image: img.dubai },
-  { slug: "maldives", name: "Maldives", region: "Indian Ocean", image: img.maldives },
-  { slug: "malaysia", name: "Malaysia", region: "Southeast Asia", image: img.kualaLumpur },
-  { slug: "thailand", name: "Thailand", region: "Southeast Asia", image: img.thailand },
-  { slug: "georgia", name: "Georgia", region: "Caucasus", image: img.georgia },
-  { slug: "europe", name: "Europe", region: "Switzerland and France", image: img.switzerland },
-  { slug: "egypt", name: "Egypt", region: "North Africa", image: img.egypt },
+  { slug: "hunza", name: "Hunza Valley", region: "Gilgit-Baltistan", image: img.hunza, scope: "local" },
+  { slug: "swat", name: "Swat Valley", region: "Khyber Pakhtunkhwa", image: img.swatLake, scope: "local" },
+  { slug: "peshawar", name: "Peshawar", region: "Old city and food streets", image: img.peshawarAlley, scope: "local" },
+  { slug: "quetta", name: "Quetta and Khanozai", region: "Balochistan", image: img.hannaLake, scope: "local" },
+  { slug: "saudi-arabia", name: "Saudi Arabia", region: "Makkah and Madinah", image: img.makkah, scope: "international" },
+  { slug: "turkey", name: "Turkey", region: "Europe and Asia", image: img.cappadocia, scope: "international" },
+  { slug: "uae", name: "Dubai", region: "United Arab Emirates", image: img.dubai, scope: "international" },
+  { slug: "maldives", name: "Maldives", region: "Indian Ocean", image: img.maldives, scope: "international" },
+  { slug: "malaysia", name: "Malaysia", region: "Southeast Asia", image: img.kualaLumpur, scope: "international" },
+  { slug: "thailand", name: "Thailand", region: "Southeast Asia", image: img.thailand, scope: "international" },
+  { slug: "georgia", name: "Georgia", region: "Caucasus", image: img.georgia, scope: "international" },
+  { slug: "europe", name: "Europe", region: "Switzerland and France", image: img.switzerland, scope: "international" },
+  { slug: "egypt", name: "Egypt", region: "North Africa", image: img.egypt, scope: "international" },
 ];
 
 export type Package = {
@@ -106,6 +125,105 @@ export type Package = {
 };
 
 export const packages: Package[] = [
+  {
+    slug: "hunza-karakoram",
+    title: "Hunza and the Karakoram",
+    destination: "hunza",
+    category: "holiday",
+    region: "Gilgit-Baltistan",
+    days: 7,
+    nights: 6,
+    price: 95000,
+    image: img.hunza,
+    gallery: [img.hunza, img.riverValley],
+    summary:
+      "Up the Karakoram Highway to Hunza: centuries-old forts, the turquoise water of Attabad Lake, the Passu Cones and apricot orchards, with time to sit with the families who live there.",
+    highlights: ["Baltit and Altit forts", "Attabad Lake and Passu Cones", "Khunjerab Pass day trip"],
+    includes: [
+      "Private car with an experienced mountain driver",
+      "6 nights in hotels and guesthouses with breakfast",
+      "Local guide in Hunza",
+      "Fort entry tickets",
+    ],
+    excludes: ["Flights to Gilgit or Islamabad", "Lunch and dinner", "Khunjerab National Park fee"],
+    itinerary: [
+      { title: "Islamabad to Chilas", detail: "Drive north along the Karakoram Highway, following the Indus." },
+      { title: "Chilas to Karimabad", detail: "Past Nanga Parbat viewpoint and into Hunza. Evening walk in Karimabad bazaar." },
+      { title: "Baltit and Altit forts", detail: "Two royal forts and the old village lanes around them, with stories from local elders." },
+      { title: "Attabad Lake and Passu", detail: "Boat ride on Attabad Lake, then the Passu Cones and the Hussaini suspension bridge." },
+      { title: "Khunjerab Pass", detail: "Day trip to the China border at 4,693 m, weather permitting." },
+      { title: "Back down the KKH", detail: "Return south with stops wherever the road has a story to tell." },
+    ],
+  },
+  {
+    slug: "swat-valley-discovery",
+    title: "Swat Valley Discovery",
+    destination: "swat",
+    category: "holiday",
+    region: "Khyber Pakhtunkhwa",
+    days: 5,
+    nights: 4,
+    price: 65000,
+    image: img.swatLake,
+    gallery: [img.swatLake, img.swatKayak],
+    summary:
+      "Swat beyond the postcard: Buddhist ruins from the Gandhara era, the pine forests of Malam Jabba, river towns of Bahrain and Kalam, and the lakes above them.",
+    highlights: ["Gandhara heritage sites", "Kalam and Mahodand Lake", "Village tea with local families"],
+    includes: ["Private car and driver", "4 nights in hotels with breakfast", "Local guide in Swat", "Museum and site entry"],
+    excludes: ["Travel to Islamabad or Peshawar", "Lunch and dinner", "Jeep hire to the upper lakes"],
+    itinerary: [
+      { title: "Into Swat", detail: "Over the Malakand Pass to Mingora. Afternoon at the Swat Museum." },
+      { title: "Gandhara trail", detail: "Butkara stupa and nearby Buddhist sites, with the history behind them." },
+      { title: "Malam Jabba", detail: "Pine forests and mountain views, then down to the river town of Bahrain." },
+      { title: "Kalam and Mahodand Lake", detail: "Jeep up the Ushu valley to Mahodand Lake." },
+      { title: "Return", detail: "Drive back with a stop for Swat's famous river trout." },
+    ],
+  },
+  {
+    slug: "peshawar-food-and-history",
+    title: "Peshawar: Food and Old City",
+    destination: "peshawar",
+    category: "holiday",
+    region: "Khyber Pakhtunkhwa",
+    days: 3,
+    nights: 2,
+    price: 35000,
+    image: img.peshawarAlley,
+    gallery: [img.peshawarAlley, img.peshawarStreet],
+    summary:
+      "One of the oldest living cities in South Asia, eaten one street at a time: Namak Mandi tikka, Qissa Khwani's storytellers' bazaar, Mughal mosques and old havelis.",
+    highlights: ["Namak Mandi food trail", "Qissa Khwani Bazaar", "Mahabat Khan Mosque and Sethi House"],
+    includes: ["Local storyteller guide", "2 nights hotel with breakfast", "Food trail tastings", "City transport"],
+    excludes: ["Travel to Peshawar", "Meals beyond the food trail"],
+    itinerary: [
+      { title: "The walled city", detail: "Qissa Khwani Bazaar, Chowk Yadgar and the lanes of the old city." },
+      { title: "Mosques and havelis", detail: "Mahabat Khan Mosque and Sethi House, then dinner at Namak Mandi." },
+      { title: "Markets and farewell", detail: "Morning in the spice and copper bazaars, kehwa, and departure." },
+    ],
+  },
+  {
+    slug: "quetta-khanozai-highlands",
+    title: "Quetta and Khanozai Highlands",
+    destination: "quetta",
+    category: "holiday",
+    region: "Balochistan",
+    days: 4,
+    nights: 3,
+    price: 55000,
+    image: img.hannaLake,
+    gallery: [img.hannaLake, img.quettaFlock],
+    summary:
+      "The highlands of Balochistan: Hanna Lake, Quetta's dry-fruit bazaars, the juniper forests of Ziarat and Khanozai, the village known for its remarkable literacy.",
+    highlights: ["Hanna Lake", "Khanozai village visit", "Ziarat juniper forest"],
+    includes: ["Private car and driver", "3 nights hotel with breakfast", "Local guide", "Site entry"],
+    excludes: ["Flights to Quetta", "Lunch and dinner"],
+    itinerary: [
+      { title: "Quetta", detail: "Arrive, then Hanna Lake and the Urak valley orchards." },
+      { title: "Bazaars and food", detail: "Kandahari Bazaar, dry fruits, and Quetta's famous sajji." },
+      { title: "Khanozai", detail: "Drive to Khanozai and meet the community behind its literacy story." },
+      { title: "Ziarat and return", detail: "Juniper forests and the Quaid-e-Azam Residency, then back to Quetta." },
+    ],
+  },
   {
     slug: "economy-umrah-15-days",
     title: "Economy Umrah",
@@ -392,3 +510,7 @@ export const visaCountries: VisaCountry[] = [
 export const formatPKR = (n: number) => `PKR ${n.toLocaleString("en-US")}`;
 
 export const packagesFor = (destination: string) => packages.filter((p) => p.destination === destination);
+
+export const scopeOfDestination = (slug: string): Scope =>
+  destinations.find((d) => d.slug === slug)?.scope ?? "international";
+export const scopeOf = (p: Package): Scope => scopeOfDestination(p.destination);

@@ -5,7 +5,7 @@ import { Reveal } from "@/components/Reveal";
 import { formatPKR, img, packages } from "@/lib/data";
 
 export function Featured() {
-  const p = packages.find((x) => x.slug === "turkey-istanbul-cappadocia")!;
+  const p = packages.find((x) => x.slug === "hunza-karakoram")!;
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">

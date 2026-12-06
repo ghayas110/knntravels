@@ -3,8 +3,8 @@ import { Suspense } from "react";
 import { PackageExplorer } from "./PackageExplorer";
 
 export const metadata: Metadata = {
-  title: "Umrah and Holiday Packages",
-  description: "Journeys beyond the tourist trail, plus Umrah packages and international holidays with visa, flights and hotels.",
+  title: "Pakistan Journeys and International Trips",
+  description: "Journeys across Pakistan beyond the tourist trail: Hunza, Swat, Peshawar and Balochistan. Plus Umrah and international holidays.",
 };
 
 function GridSkeleton() {
@@ -27,9 +27,9 @@ function GridSkeleton() {
 export default function PackagesPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 pt-10 pb-8 sm:px-6 md:pt-16 lg:px-8">
-      <h1 className="text-4xl font-semibold tracking-tight text-ink md:text-6xl">Packages</h1>
+      <h1 className="text-4xl font-semibold tracking-tight text-ink md:text-6xl">Journeys</h1>
       <p className="mt-4 max-w-[60ch] text-lg text-ink-soft">
-        Find the journey that fits your story. Indicative prices per person. Every trip can be adjusted for dates, hotels and group size.
+        Across Pakistan by default, or switch to International. Indicative prices per person. Every trip can be adjusted for dates, hotels and group size.
       </p>
       <Suspense fallback={<GridSkeleton />}>
         <PackageExplorer />
