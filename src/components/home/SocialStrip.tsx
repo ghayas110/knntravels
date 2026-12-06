@@ -13,8 +13,8 @@ export function SocialStrip() {
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight text-ink">Follow us on social media</h2>
-          <p className="mt-1 text-[15px] text-ink-soft">New Umrah dates and holiday offers are posted there first.</p>
+          <h2 className="text-xl font-semibold tracking-tight text-ink">Follow the journey</h2>
+          <p className="mt-1 text-[15px] text-ink-soft">Stories from our travellers, new Umrah dates and holiday offers, shared there first.</p>
         </div>
         <ul className="flex flex-wrap gap-3">
           {items.map(({ href, label, Icon }) => (

@@ -19,9 +19,9 @@ export function QuoteSection() {
 
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-8">
           <Reveal>
-            <h2 className="text-4xl font-semibold tracking-tight text-ink md:text-5xl">Travel with us</h2>
+            <h2 className="text-4xl font-semibold tracking-tight text-ink md:text-5xl">Begin your journey</h2>
             <p className="mt-4 max-w-[45ch] text-lg leading-relaxed text-ink-soft">
-              Share a few details and we will send a free quote for flights, hotels and visa together.
+              Tell us where your heart is pulling you. We will send a free quote for flights, hotels and visa together.
             </p>
             <ul className="mt-10 grid gap-5">
               <li>

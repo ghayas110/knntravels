@@ -13,9 +13,9 @@ export function Destinations() {
     <section id="destinations" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
       <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-4xl font-semibold tracking-tight text-ink md:text-5xl">Popular destinations</h2>
+          <h2 className="text-4xl font-semibold tracking-tight text-ink md:text-5xl">Where will your next chapter begin?</h2>
           <p className="mt-3 max-w-[55ch] text-lg text-ink-soft">
-            Where our travellers are heading this season, from the holy cities to the Indian Ocean.
+            From the holy cities to the Indian Ocean: the places our travellers come home from a little changed.
           </p>
         </div>
         <Link

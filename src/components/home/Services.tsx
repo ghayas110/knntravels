@@ -21,7 +21,7 @@ export function Services() {
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b1130] via-[#0b1130]/60 to-transparent" />
           <h2 className="text-4xl font-semibold tracking-tight text-white md:text-5xl">Visas for 195 countries</h2>
           <p className="mt-4 max-w-md text-lg leading-relaxed text-white/80">
-            Tell us where you are going. A visa specialist reviews your case and calls you back within 24 hours.
+            Every journey starts with a door opening. A visa specialist reviews your case and calls you back within 24 hours.
           </p>
           <Link
             href="/visa"
@@ -34,9 +34,9 @@ export function Services() {
 
         <div>
           <Reveal>
-            <h3 className="text-2xl font-semibold tracking-tight text-ink">Everything around the trip, handled</h3>
+            <h3 className="text-2xl font-semibold tracking-tight text-ink">Everything around the journey, handled</h3>
             <p className="mt-2 max-w-[55ch] text-ink-soft">
-              The booking is only part of it. Add any of these to your trip or visa file.
+              So you can be present for the moments, not buried in paperwork. Add any of these to your trip or visa file.
             </p>
           </Reveal>
           <ul className="mt-8 grid gap-x-8 sm:grid-cols-2">

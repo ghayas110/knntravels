@@ -29,7 +29,7 @@ export default function PackagesPage() {
     <div className="mx-auto max-w-7xl px-4 pt-10 pb-8 sm:px-6 md:pt-16 lg:px-8">
       <h1 className="text-4xl font-semibold tracking-tight text-ink md:text-6xl">Packages</h1>
       <p className="mt-4 max-w-[60ch] text-lg text-ink-soft">
-        Indicative prices per person. Every trip can be adjusted for dates, hotels and group size.
+        Find the journey that fits your story. Indicative prices per person. Every trip can be adjusted for dates, hotels and group size.
       </p>
       <Suspense fallback={<GridSkeleton />}>
         <PackageExplorer />

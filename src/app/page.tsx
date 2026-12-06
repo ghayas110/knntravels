@@ -12,11 +12,12 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "TravelAgency",
   name: site.name,
-  url: "https://shaheenholidays.com",
-  logo: "https://shaheenholidays.com/logo.jpg",
+  slogan: "Every journey, a story",
   telephone: "+923310404634",
   email: site.email,
-  foundingDate: String(site.since),
+  founder: { "@type": "Person", name: "Khudai Noor Nasar" },
+  description:
+    "Travel beyond the tourist trail: hidden places, ancient history, local cultures, food and extraordinary human stories.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Office 14, 2nd Floor, Business Avenue, Shahrah-e-Faisal",

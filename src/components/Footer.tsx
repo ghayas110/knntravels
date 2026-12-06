@@ -25,11 +25,13 @@ export function Footer() {
         <div className="max-w-sm">
           <Logo size={56} />
           <p className="mt-5 text-[15px] leading-relaxed text-ink-soft">
-            From Karachi to Islamabad, getting travellers where they need to be since {site.since}.
+            A century on the road, from a nomad great-grandfather to today. We go beyond the tourist trail so every journey becomes part of your story.
           </p>
-          <p className="mt-4 inline-flex rounded-full border border-line px-4 py-1.5 text-sm font-medium text-ink">
-            Licence No: {site.licence}
-          </p>
+          {site.licence && (
+            <p className="mt-4 inline-flex rounded-full border border-line px-4 py-1.5 text-sm font-medium text-ink">
+              Licence No: {site.licence}
+            </p>
+          )}
           <ul className="mt-6 flex gap-2">
             {socials.map(({ href, label, Icon }) => (
               <li key={label}>
@@ -97,7 +99,7 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <p>© 2026 Shaheen Holidays. All rights reserved.</p>
+          <p>© 2026 KNN Travels. All rights reserved.</p>
           <p>Karachi, Lahore, Islamabad</p>
         </div>
       </div>

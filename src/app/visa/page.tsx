@@ -26,7 +26,7 @@ export default function VisaPage() {
       <div className="max-w-3xl">
         <h1 className="text-4xl font-semibold tracking-tight text-ink md:text-6xl">Visa processing</h1>
         <p className="mt-4 max-w-[60ch] text-lg text-ink-soft">
-          Tourist, business, medical and family visit visas. A specialist calls you back within 24 hours.
+          Every journey begins with a yes. Tourist, business, medical and family visit visas. A specialist calls you back within 24 hours.
         </p>
       </div>
 

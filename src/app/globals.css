@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
+/* Light is the default. Dark only applies when the visitor picks it (html.dark, set by ThemeToggle). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
-  Shaheen Holidays tokens.
-  Brand: navy ink + falcon gold, taken from the logo.
+  KNN Travels tokens.
+  Brand: navy ink + guiding-star gold, taken from the logo.
   Shape rule: buttons and chips are full pill, cards and media are rounded-3xl (24px), inputs are rounded-2xl.
   z-index scale: header 40, mobile menu 50, whatsapp button 30.
 */
@@ -18,22 +21,22 @@
   --gold: #a8842a;
   --gold-soft: #c9a54c;
   --on-gold: #141b3d;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b1027;
-    --surface: #121939;
-    --surface-2: #19214a;
-    --ink: #eef0f8;
-    --ink-soft: #a9afc9;
-    --line: #262f5c;
-    --navy: #222d66;
-    --navy-deep: #0e1430;
-    --gold: #c9a54c;
-    --gold-soft: #ddbd6b;
-    --on-gold: #111838;
-  }
+.dark {
+  color-scheme: dark;
+  --bg: #0b1027;
+  --surface: #121939;
+  --surface-2: #19214a;
+  --ink: #eef0f8;
+  --ink-soft: #a9afc9;
+  --line: #262f5c;
+  --navy: #222d66;
+  --navy-deep: #0e1430;
+  --gold: #c9a54c;
+  --gold-soft: #ddbd6b;
+  --on-gold: #111838;
 }
 
 @theme inline {

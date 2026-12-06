@@ -37,7 +37,7 @@ export function EnquiryForm({
     const dest = String(fd.get("destination") ?? "");
     const destName = destinations.find((d) => d.slug === dest)?.name ?? (dest === "visa" ? "Visa only" : dest || "Not decided");
     const lines = [
-      "Assalam o Alaikum Shaheen Holidays,",
+      "Assalam o Alaikum KNN Travels,",
       packageTitle ? `I am interested in: ${packageTitle}` : `Destination: ${destName}`,
       `Name: ${name}`,
       `Phone: ${phone}`,

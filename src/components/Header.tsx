@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import { List, Phone, X } from "@phosphor-icons/react";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 import { site } from "@/lib/data";
 
 const nav = [
@@ -56,9 +57,10 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             <a
               href={site.phoneHref}
-              className="hidden items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-sm font-medium text-white transition hover:bg-navy-deep active:scale-[0.98] sm:inline-flex"
+              className="hidden items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-sm font-medium whitespace-nowrap text-white transition hover:bg-navy-deep active:scale-[0.98] sm:inline-flex"
             >
               <Phone size={18} weight="bold" />
               {site.phoneDisplay}

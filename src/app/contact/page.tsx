@@ -6,7 +6,7 @@ import { waLink } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Visit Shaheen Holidays on Shahrah-e-Faisal, Karachi, or call and WhatsApp +92 331 0404634.",
+  description: "Visit KNN Travels on Shahrah-e-Faisal, Karachi, or call and WhatsApp +92 331 0404634.",
 };
 
 const channels = [
@@ -21,9 +21,9 @@ export default function ContactPage() {
     <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 md:pt-16 lg:px-8">
       <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div>
-          <h1 className="text-4xl font-semibold tracking-tight text-ink md:text-6xl">Let&rsquo;s plan it properly.</h1>
+          <h1 className="text-4xl font-semibold tracking-tight text-ink md:text-6xl">Every journey starts with hello.</h1>
           <p className="mt-4 max-w-[45ch] text-lg text-ink-soft">
-            Visit our Karachi head office, or reach the team from anywhere by phone, WhatsApp or email.
+            Tell us the dream, the dates and who is coming along. Visit our office, or reach the team from anywhere by phone, WhatsApp or email.
           </p>
           <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
             {channels.map(({ Icon, label, value, href, external }) => (
@@ -49,7 +49,7 @@ export default function ContactPage() {
           <EnquiryForm />
           <div className="mt-6 overflow-hidden rounded-3xl border border-line">
             <iframe
-              title="Shaheen Holidays head office map"
+              title="KNN Travels head office map"
               src="https://www.google.com/maps?q=Business+Avenue+Shahrah-e-Faisal+Karachi&output=embed"
               className="h-72 w-full"
               loading="lazy"

@@ -1,5 +1,6 @@
-// Content for the Shaheen Holidays site.
-// Contact details, stats and services come from the previous shaheenholidays.com site.
+// Content for the KNN Travels site.
+// TODO(KNN): phone, email, address, stats and "since" are carried over from the previous template.
+// Replace them with KNN Travels' real details before launch.
 // PACKAGE PRICES, DURATIONS AND ITINERARIES ARE INDICATIVE PLACEHOLDERS: replace them with live rates.
 
 const u = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80`;
@@ -29,14 +30,15 @@ export const img = {
 };
 
 export const site = {
-  name: "Shaheen Holidays",
-  tagline: "Travel & Tours",
-  licence: "GL-6119",
+  name: "KNN Travels",
+  tagline: "Every journey, a story",
+  // TODO(KNN): add the KNN Travels licence number. Licence badges stay hidden while this is empty.
+  licence: "",
   since: 2002,
   phoneDisplay: "+92 331 0404634",
   phoneHref: "tel:+923310404634",
   whatsapp: "923310404634",
-  email: "info@shaheenholidays.com",
+  email: "info@shaheenholidays.com", // TODO(KNN): replace with the KNN Travels email
   address: "Office 14, 2nd Floor, Business Avenue, Shahrah-e-Faisal, Karachi, Pakistan",
   mapUrl: "https://maps.google.com/?q=Business+Avenue+Shahrah-e-Faisal+Karachi",
   // TODO: replace with the real social profile URLs.
@@ -49,10 +51,10 @@ export const site = {
 };
 
 export const stats = [
-  { value: "24+", label: "Years in travel", note: "Trading since 2002" },
-  { value: "195", label: "Countries served", note: "Visa filing worldwide" },
-  { value: "400+", label: "Team members", note: "Consultants and visa experts" },
-  { value: "3", label: "City centres", note: "Karachi, Lahore, Islamabad" },
+  { value: "100", label: "Years on the road", note: "Since a nomad great-grandfather" },
+  { value: "20+", label: "Years in journalism", note: "Reporting from the hardest places" },
+  { value: "195", label: "Countries for visas", note: "Visa filing worldwide" },
+  { value: "1", label: "Promise", note: "Every journey, a story" },
 ];
 
 export type Category = "umrah" | "holiday";

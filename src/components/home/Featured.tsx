@@ -33,7 +33,7 @@ export function Featured() {
 
         <Reveal delay={0.1}>
           <p className="text-[15px] font-medium text-gold">{p.region}</p>
-          <h2 className="mt-3 text-4xl font-semibold tracking-tight text-ink md:text-5xl">Your next holiday</h2>
+          <h2 className="mt-3 text-4xl font-semibold tracking-tight text-ink md:text-5xl">Your next chapter</h2>
           <p className="mt-2 text-2xl font-medium tracking-tight text-ink-soft">{p.title}</p>
           <p className="mt-6 max-w-[55ch] text-lg leading-relaxed text-ink-soft">{p.summary}</p>
 

@@ -21,10 +21,10 @@ export function PackagesSection() {
   return (
     <section id="package" className="bg-surface py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="text-sm font-medium tracking-[0.2em] text-gold uppercase">Our packages</p>
+        <p className="text-sm font-medium tracking-[0.2em] text-gold uppercase">Our journeys</p>
         <div className="mt-4 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <h2 className="max-w-xl text-4xl font-semibold tracking-tight text-ink md:text-5xl">
-            Trips we run every season
+            Journeys waiting to be lived
           </h2>
 
           <LayoutGroup>

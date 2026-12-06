@@ -16,7 +16,7 @@ export function Hero() {
         <div className="absolute inset-0 overflow-hidden">
           <Image
             src={`${img.wing}&w=1600`}
-            alt="Airplane wing above the clouds at sunrise"
+            alt="Airplane wing above the clouds at sunrise, the start of a new journey"
             fill
             preload
             sizes="100vw"
@@ -28,17 +28,17 @@ export function Hero() {
 
         <div className="relative flex flex-1 flex-col justify-center px-6 pt-16 pb-10 sm:px-10 md:pt-20 lg:px-16">
           <Reveal>
-            <p className="text-sm font-medium tracking-[0.2em] text-gold-soft uppercase">Licensed agency since 2002</p>
+            <p className="text-sm font-medium tracking-[0.2em] text-gold-soft uppercase">A century on the road</p>
           </Reveal>
           <Reveal delay={0.08}>
             <h1 className="mt-5 max-w-3xl pb-1 text-5xl leading-[1.02] font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl">
-              Never stop exploring.
+              Go beyond the tourist trail.
             </h1>
           </Reveal>
           <Reveal delay={0.16}>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
-              Umrah, holidays and visas for 195 countries, planned by a Karachi team that has done it for over two
-              decades.
+              Hidden places, ancient history, local cultures, food and extraordinary human stories, from a journalist
+              who spent 20 years on the world&rsquo;s hardest roads. Plus Umrah, holidays and visas, handled with heart.
             </p>
           </Reveal>
           <Reveal delay={0.24}>
@@ -47,11 +47,11 @@ export function Hero() {
                 href="/#package"
                 className="group inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-[15px] font-semibold whitespace-nowrap text-on-gold transition hover:bg-gold-soft active:scale-[0.98]"
               >
-                View packages
+                Find your journey
                 <ArrowRight size={18} weight="bold" className="transition-transform group-hover:translate-x-1" />
               </Link>
               <a
-                href={waLink("Assalam o Alaikum, I would like to plan a trip with Shaheen Holidays.")}
+                href={waLink("Assalam o Alaikum, I would like to plan a trip with KNN Travels.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-[15px] font-semibold whitespace-nowrap text-white backdrop-blur-md transition hover:bg-white/20 active:scale-[0.98]"
