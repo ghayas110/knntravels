@@ -1,5 +1,5 @@
 import { Hero } from "@/components/home/Hero";
-import { SocialStrip } from "@/components/home/SocialStrip";
+import { FromTheRoad } from "@/components/home/FromTheRoad";
 import { Destinations } from "@/components/home/Destinations";
 import { Featured } from "@/components/home/Featured";
 import { PackagesSection } from "@/components/home/PackagesSection";
@@ -26,7 +26,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero />
-      <SocialStrip />
+      <FromTheRoad />
       <Destinations />
       <Featured />
       <PackagesSection />

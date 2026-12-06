@@ -3,7 +3,7 @@ import Link from "next/link";
 import Form from "next/form";
 import { ArrowRight, MagnifyingGlass, WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
 import { Reveal } from "@/components/Reveal";
-import { destinations, img } from "@/lib/data";
+import { destinations, img, knnPhotos } from "@/lib/data";
 import { waLink } from "@/lib/whatsapp";
 
 const selectCls =
@@ -15,8 +15,8 @@ export function Hero() {
       <div className="relative mx-auto flex min-h-[calc(100dvh-88px)] max-w-[1400px] flex-col overflow-hidden rounded-[2rem] bg-navy-deep md:max-h-[820px]">
         <div className="absolute inset-0 overflow-hidden">
           <Image
-            src={`${img.wing}&w=1600`}
-            alt="Airplane wing above the clouds at sunrise, the start of a new journey"
+            src={`${img.hunza}&w=1800`}
+            alt="A turquoise river winding through the mountains of Hunza Valley, northern Pakistan"
             fill
             preload
             sizes="100vw"
@@ -28,7 +28,18 @@ export function Hero() {
 
         <div className="relative flex flex-1 flex-col justify-center px-6 pt-16 pb-10 sm:px-10 md:pt-20 lg:px-16">
           <Reveal>
-            <p className="text-sm font-medium tracking-[0.2em] text-gold-soft uppercase">A century on the road</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 py-1 pr-4 pl-1 backdrop-blur-md">
+                <span className="relative block size-8 overflow-hidden rounded-full ring-1 ring-gold-soft/60">
+                  <Image src={knnPhotos.portrait} alt="" fill sizes="96px" className="origin-[50%_43%] scale-[2.4] object-cover" />
+                </span>
+                <span className="text-sm font-medium text-white">with Khudai Noor Nasar</span>
+              </span>
+              <span lang="ps" dir="rtl" className="text-lg font-medium text-gold-soft">
+                ښه راغلاست
+              </span>
+              <span className="text-sm font-medium tracking-[0.2em] text-white/60 uppercase">A century on the road</span>
+            </div>
           </Reveal>
           <Reveal delay={0.08}>
             <h1 className="mt-5 max-w-3xl pb-1 text-5xl leading-[1.02] font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl">

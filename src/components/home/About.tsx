@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
 import { LogoMark } from "@/components/Logo";
-import { img, site, stats } from "@/lib/data";
+import { knnPhotos, site, stats } from "@/lib/data";
 
 // What a KNN Travels journey uncovers, in the founder's own words.
 const pillars = ["Hidden places", "Ancient history", "Local cultures", "Food", "Extraordinary human stories"];
@@ -59,11 +59,11 @@ export function About() {
         <Reveal delay={0.1} className="relative lg:col-span-6">
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl lg:mt-10">
             <Image
-              src={`${img.egypt}&w=1100`}
-              alt="Ancient pyramids at Giza, history waiting beyond the tourist trail"
+              src={knnPhotos.portrait}
+              alt="Khudai Noor Nasar, founder of KNN Travels, in a white shalwar kameez in front of a domed building"
               fill
               sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
+              className="object-cover object-top"
             />
           </div>
           <div className="absolute -bottom-6 left-6 flex items-center gap-4 rounded-3xl border border-line bg-surface p-4 pr-6 shadow-[0_24px_50px_-24px_rgba(20,27,61,0.4)] sm:left-10">

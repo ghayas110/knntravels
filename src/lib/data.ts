@@ -27,6 +27,16 @@ export const img = {
   georgia: u("1565008576549-57569a49371d"),
   team: u("1521737604893-d14cc237f11d"),
   takeoff: u("1544016768-982d1554f0b9"),
+  // Northern Pakistan, Unsplash License: Hunza Valley (8qCtP97jgoE) and a braided river valley (Zl7SGXzmGzY).
+  hunza: u("1514558427911-8e293bebf18c"),
+  riverValley: u("1667922210719-566cbfec2b11"),
+};
+
+// Khudai Noor Nasar's own photos and reel covers, from the KNN Travels Instagram.
+export const knnPhotos = {
+  portrait: "/knn/khudai-noor-nasar.webp",
+  reelOnTheRoad: "/knn/reel-on-the-road.webp",
+  reelSwatOrKohat: "/knn/reel-swat-or-kohat.webp",
 };
 
 export const site = {
